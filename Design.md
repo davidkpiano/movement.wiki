@@ -1,6 +1,6 @@
 
 
-## KeyframeEffect
+### KeyframeEffect
 ```scss
 $elem: &; // or '.foo', any selector, etc.
 
@@ -34,10 +34,34 @@ $effect-b: m-keyframe-effect($elem, ((left: 100px), (left: 300px)), 3000);
   100% { left: 300px; }
 }
 
-.bar.activate {
+.bar.active {
   .foo {
     animation-name: ke-1;
     animation-duration: 3000ms;
   }
+}
+```
+
+### GroupEffect
+```scss
+$effect: m-group-effect((
+  m-keyframe-effect($elem, (...), 250),
+  m-keyframe-effect($elem, (...), 500)
+));
+
+.bar.active {
+  @include m-animate($effect);
+}
+```
+
+### SequenceEffect
+```scss
+$effect: m-sequence-effect((
+  m-keyframe-effect($elem, (...), 250),
+  m-keyframe-effect($elem, (...), 500)
+));
+
+.bar.active {
+  @include m-animate($effect);
 }
 ```
