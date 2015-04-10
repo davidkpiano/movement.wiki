@@ -33,4 +33,11 @@ $effect-b: m-keyframe-effect($elem, ((left: 100px), (left: 300px)), 3000);
   0% { left: 100px; }
   100% { left: 300px; }
 }
+
+.bar.activate {
+  .foo {
+    animation-name: ke-1;
+    animation-duration: 3000ms;
+  }
+}
 ```
