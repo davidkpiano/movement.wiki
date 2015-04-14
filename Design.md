@@ -15,7 +15,7 @@ $keyframe: m-keyframe((left: 100px, ...), $offset: 0.1);
 
 ### Keyframes
 ```scss
-// Simple keyframe list (pacing inherited from parent effect)
+// Simple keyframe list (default spacing: distribute)
 $keyframes: ((left: 100px), (left: 200px));
 
 // Keyframe list with offsets
@@ -25,6 +25,9 @@ $keyframes: ((left: 100px, offset: 10%), (left: 200px, offset: 90%));
 // Keyframe map (keyed offsets)
 $keyframes: (0.1: (left: 100px), 0.4: (left: 200px));
 $keyframes: (0%: (left: 0), 15%: (left: 100px), 100%: (left: 200px));
+
+// Via m-keyframes() function
+$keyframes: m-keyframes(((left: 100px), (left: 200px)), $spacing: paced(left));
 ```
 
 ### KeyframeEffect
