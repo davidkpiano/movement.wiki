@@ -99,13 +99,13 @@ $effect: m-group-effect($elem, (...), (
 ```
 
 ### SequenceEffect
+```scss
 // Sequence example:
 // ||---a---|                  |
 // |        |-----b-----|      |
 // |                    |--c--||
 // start ................ finish
 
-```scss
 // Auto timing - determined by sum of durations of child effects
 $effect: m-sequence-effect((
   m-keyframe-effect($elem, (...), 250ms),
