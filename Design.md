@@ -7,11 +7,10 @@ $keyframe: (left: 100px);
 $keyframe: (left: 100px, color: green);
 
 // Specifying an offset
-$keyframe: (left: 100px, color: green, offset: 0.1s);
 $keyframe: (left: 100px, color: green, offset: 10%);
 
 // Via m-keyframe() function
-$keyframe: m-keyframe((left: 100px, ...), $offset: 0.1s);
+$keyframe: m-keyframe((left: 100px, ...), $offset: 0.1);
 ```
 
 ### Keyframe collection
@@ -20,11 +19,11 @@ $keyframe: m-keyframe((left: 100px, ...), $offset: 0.1s);
 $keyframes: ((left: 100px), (left: 200px));
 
 // Keyframe list with offsets
-$keyframes: ((left: 100px, offset: 0.1s), (left: 200px, offset: 0.4s));
+$keyframes: ((left: 100px, offset: 0.1s), (left: 200px, offset: 0.4));
 $keyframes: ((left: 100px, offset: 10%), (left: 200px, offset: 90%));
 
 // Keyframe map (keyed offsets)
-$keyframes: (0.1s: (left: 100px), 0.4s: (left: 200px));
+$keyframes: (0.1: (left: 100px), 0.4: (left: 200px));
 $keyframes: (0%: (left: 0), 10%: (left: 100px), 100%: (left: 200px));
 ```
 
