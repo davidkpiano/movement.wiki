@@ -32,13 +32,13 @@ $keyframes: (0%: (left: 0), 15%: (left: 100px), 100%: (left: 200px));
 $elem: &; // or '.foo', any selector, etc.
 
 // Example - simple
-$effect: m-keyframe-effect($elem, (left: 100px), 3000);
+$effect: m-keyframe-effect($elem, (left: 100px), 3s);
 
 // Example - specify multiple properties
-$effect-a: m-keyframe-effect($elem, (left: 100px, top: 300px), 3000);
+$effect-a: m-keyframe-effect($elem, (left: 100px, top: 300px), 3s);
 
 // Example - specify multiple keyframes
-$effect-b: m-keyframe-effect($elem, ((left: 100px), (left: 300px)), 3000);
+$effect-b: m-keyframe-effect($elem, ((left: 100px), (left: 300px)), 3s);
 
 .bar.active {
   @include m-animate($effect);
@@ -64,7 +64,7 @@ $effect-b: m-keyframe-effect($elem, ((left: 100px), (left: 300px)), 3000);
 .bar.active {
   .foo {
     animation-name: ke-1;
-    animation-duration: 3000ms;
+    animation-duration: 3s;
   }
 }
 ```
@@ -78,17 +78,17 @@ $effect: m-group-effect((
 ));
 
 // Explicit duration
-$effect: m-group-effect((...), 350ms);
+$effect: m-group-effect($elem, (...), 350ms);
 
 // Timing options
-$effect: m-group-effect((...), (
+$effect: m-group-effect($elem, (...), (
   duration: 350ms,
   delay: 50ms,
   easing: ease-in-out
 ));
 
 .bar.active {
-  @include m-animate($effect);
+  @include m-play($effect);
 }
 ```
 
@@ -96,21 +96,21 @@ $effect: m-group-effect((...), (
 ```scss
 // Auto timing - determined by sum of durations of child effects
 $effect: m-sequence-effect((
-  m-keyframe-effect($elem, (...), 250),
-  m-keyframe-effect($elem, (...), 500)
+  m-keyframe-effect($elem, (...), 250ms),
+  m-keyframe-effect($elem, (...), 500ms)
 ));
 
 // Explicit duration
-$effect: m-sequence-effect((...), 350ms);
+$effect: m-sequence-effect($elem, (...), 350ms);
 
 // Timing options
-$effect: m-sequence-effect((...), (
+$effect: m-sequence-effect($elem, (...), (
   duration: 350ms,
   delay: 50ms,
   easing: ease-in-out
 ));
 
 .bar.active {
-  @include m-animate($effect);
+  @include m-play($effect);
 }
 ```
