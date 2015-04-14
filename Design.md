@@ -71,6 +71,12 @@ $effect-b: m-keyframe-effect($elem, ((left: 100px), (left: 300px)), 3s);
 
 ### GroupEffect
 ```scss
+// Group example:
+// ||---a---|     |
+// ||-----b------||
+// ||--c--|       |
+// start ... finish
+
 // Auto timing - determined by child effect with longest duration (e.g. 500ms)
 $effect: m-group-effect((
   m-keyframe-effect($elem, (...), 250ms),
@@ -93,6 +99,12 @@ $effect: m-group-effect($elem, (...), (
 ```
 
 ### SequenceEffect
+// Sequence example:
+// ||---a---|                  |
+// |        |-----b-----|      |
+// |                    |--c--||
+// start ................ finish
+
 ```scss
 // Auto timing - determined by sum of durations of child effects
 $effect: m-sequence-effect((
