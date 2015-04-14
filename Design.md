@@ -13,18 +13,18 @@ $keyframe: (left: 100px, color: green, offset: 10%);
 $keyframe: m-keyframe((left: 100px, ...), $offset: 0.1);
 ```
 
-### Keyframe collection
+### Keyframes
 ```scss
-// Simple keyframe list (pacing inherited from consumer)
+// Simple keyframe list (pacing inherited from parent effect)
 $keyframes: ((left: 100px), (left: 200px));
 
 // Keyframe list with offsets
-$keyframes: ((left: 100px, offset: 0.1s), (left: 200px, offset: 0.4));
+$keyframes: ((left: 100px, offset: 0.1), (left: 200px, offset: 0.4));
 $keyframes: ((left: 100px, offset: 10%), (left: 200px, offset: 90%));
 
 // Keyframe map (keyed offsets)
 $keyframes: (0.1: (left: 100px), 0.4: (left: 200px));
-$keyframes: (0%: (left: 0), 10%: (left: 100px), 100%: (left: 200px));
+$keyframes: (0%: (left: 0), 15%: (left: 100px), 100%: (left: 200px));
 ```
 
 ### KeyframeEffect
@@ -71,9 +71,20 @@ $effect-b: m-keyframe-effect($elem, ((left: 100px), (left: 300px)), 3000);
 
 ### GroupEffect
 ```scss
+// Auto timing - determined by child effect with longest duration (e.g. 500ms)
 $effect: m-group-effect((
-  m-keyframe-effect($elem, (...), 250),
-  m-keyframe-effect($elem, (...), 500)
+  m-keyframe-effect($elem, (...), 250ms),
+  m-keyframe-effect($elem, (...), 500ms)
+));
+
+// Explicit duration
+$effect: m-group-effect((...), 350ms);
+
+// Timing options
+$effect: m-group-effect((...), (
+  duration: 350ms,
+  delay: 50ms,
+  easing: ease-in-out
 ));
 
 .bar.active {
@@ -83,9 +94,20 @@ $effect: m-group-effect((
 
 ### SequenceEffect
 ```scss
+// Auto timing - determined by sum of durations of child effects
 $effect: m-sequence-effect((
   m-keyframe-effect($elem, (...), 250),
   m-keyframe-effect($elem, (...), 500)
+));
+
+// Explicit duration
+$effect: m-sequence-effect((...), 350ms);
+
+// Timing options
+$effect: m-sequence-effect((...), (
+  duration: 350ms,
+  delay: 50ms,
+  easing: ease-in-out
 ));
 
 .bar.active {
