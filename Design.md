@@ -41,7 +41,7 @@ $effect-a: m-keyframe-effect($elem, (left: 100px, top: 300px), 3s);
 $effect-b: m-keyframe-effect($elem, ((left: 100px), (left: 300px)), 3s);
 
 .bar.active {
-  @include m-animate($effect);
+  @include m-play($effect);
 }
 
 // Expected CSS output
